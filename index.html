@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ℳ & 𝒮 | جمال، عناية، وستايل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- شريط إعلانات علوي -->
+  <div class="announcement-bar" id="announcementBar">
+    ✨ أهلاً بكِ في ℳ & 𝒮 — دلّعي نفسك بأجمل ميكب، سكين كير، شنط، إكسسوارات وسليبرز ✨
+  </div>
+
+  <!-- الهيدر والقائمة -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo" id="brandLogo" title="ℳ & 𝒮">ℳ & 𝒮</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#products-section">المنتجات</a>
+        <a href="#bundles-section">بوكسات العروض</a>
+        <a href="#why-us">مميزاتنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- زر الإدارة يظهر فقط بعد تسجيل الدخول بالباسورد -->
+        <button class="admin-badge-btn hidden" id="openAdminPanelBtn">⚙️ الإدارة</button>
+
+        <button class="icon-pill-btn" id="openFavBtn" aria-label="المفضلة">
+          ♥ المفضلة <span class="pill-count" id="favCount">0</span>
+        </button>
+
+        <button class="cart-btn" id="openCartBtn" aria-label="فتح السلة">
+          🛒 السلة <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- قسم البانر الرئيسي -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Pink Edition • ℳ & 𝒮</span>
+        <h1>دلعك اليومي في مكان واحد: <span>ميكب، سكين كير وستايل</span></h1>
+        <p>
+          تشكيلة بينك مبهجة وجذابة من منتجات التجميل والعناية بالبشرة،
+          مع شنط أنيقة، إكسسوارات تلمع، وسليبرز مريحة لكل يوم.
+        </p>
+        <div class="hero-btns">
+          <a href="#products-section" class="btn btn-primary">تسوقي الآن</a>
+          <button class="btn btn-outline" id="heroFavBtn">شوفي المفضلة ♥</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-highlight">
+          <p class="tag">الأكثر طلباً في ℳ & 𝒮</p>
+          <h3>بكج الدلع الوردي</h3>
+          <p>سيروم مرطب + ليب جلوس بينك لامع + سليبر قطني مريح</p>
+          <div class="price-row">
+            <span class="new-price">650 ج.م</span>
+            <span class="old-price">820 ج.م</span>
+          </div>
+          <button class="btn btn-primary full-width add-to-cart-btn"
+                  data-id="bundle-1"
+                  data-name="بكج الدلع الوردي"
+                  data-price="650">
+            أضيفي البوكس للسلة
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الفئات والمنتجات -->
+  <section class="products-section container" id="products-section">
+    <div class="section-header">
+      <h2>تصفحي منتجات <span class="inline-brand">ℳ & 𝒮</span></h2>
+      <p>اختاري الفئة أو أضيفي اللي يعجبك للمفضلة والسلة</p>
+    </div>
+
+    <!-- أزرار الفلترة -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-category="all">الكل</button>
+      <button class="filter-btn" data-category="makeup">ميكب</button>
+      <button class="filter-btn" data-category="skincare">سكين كير</button>
+      <button class="filter-btn" data-category="accessories">إكسسوارات</button>
+      <button class="filter-btn" data-category="bags">شنط</button>
+      <button class="filter-btn" data-category="slippers">سليبرز</button>
+    </div>
+
+    <!-- شبكة المنتجات المصغرة -->
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- قسم البوكسات المتكاملة -->
+  <section class="bundles-section" id="bundles-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>بوكسات جاهزة بتوفير أحلى</h2>
+        <p>قطع متناسقة مع بعض بسعر أوفر</p>
+      </div>
+
+      <div class="bundles-grid">
+        <div class="bundle-card">
+          <span class="bundle-badge">وفّري 170 ج.م</span>
+          <h3>بكج الدلع الوردي</h3>
+          <p>سليبر ناعم + سيروم هيالورونيك + توكة ستان بينك</p>
+          <div class="price-row">
+            <span class="new-price">650 ج.م</span>
+            <span class="old-price">820 ج.م</span>
+          </div>
+          <button class="btn btn-primary add-to-cart-btn"
+                  data-id="bundle-1"
+                  data-name="بكج الدلع الوردي"
+                  data-price="650">
+            أضف للسلة
+          </button>
+        </div>
+
+        <div class="bundle-card">
+          <span class="bundle-badge">وفّري 150 ج.م</span>
+          <h3>بكج الخروجة السريعة</h3>
+          <p>شنطة كروس أنيقة + تنت خدود ومشفايف + حلق لامع</p>
+          <div class="price-row">
+            <span class="new-price">780 ج.م</span>
+            <span class="old-price">930 ج.م</span>
+          </div>
+          <button class="btn btn-primary add-to-cart-btn"
+                  data-id="bundle-2"
+                  data-name="بكج الخروجة السريعة"
+                  data-price="780">
+            أضف للسلة
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- مميزات المتجر -->
+  <section class="why-us container" id="why-us">
+    <div class="features-grid">
+      <div class="feature-item">
+        <span>🌸</span>
+        <h4>جودة مختارة بعناية</h4>
+        <p>خامات مريحة وتركيبات لطيفة تناسب الاستخدام اليومي.</p>
+      </div>
+      <div class="feature-item">
+        <span>🎁</span>
+        <h4>تغليف يفتح النفس</h4>
+        <p>تغليف مرتب ومناسب جداً للهدايا.</p>
+      </div>
+      <div class="feature-item">
+        <span>💬</span>
+        <h4>طلب سريع على واتساب</h4>
+        <p>تأكيد فوري وتواصل مباشر مع المتجر.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <a href="#" class="logo footer-logo">ℳ & 𝒮</a>
+        <p>متجرك المتكامل للجمال، العناية، والستايل اليومي.</p>
+      </div>
+      <p class="copyright">© 2026 ℳ & 𝒮 — جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- طبقة التعتيم العامة -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- قائمة المفضلة الجانبية -->
+  <aside class="side-drawer" id="favDrawer" aria-label="المفضلة">
+    <div class="drawer-header">
+      <h3>المفضلة ♥</h3>
+      <button class="close-btn" id="closeFavBtn" aria-label="إغلاق المفضلة">✕</button>
+    </div>
+
+    <div class="drawer-body" id="favItems">
+      <p class="empty-msg">لسه مفيش منتجات في المفضلة — دوسي ♥ على أي منتج يعجبك.</p>
+    </div>
+  </aside>
+
+  <!-- سلة التسوق الجانبية -->
+  <aside class="side-drawer" id="cartDrawer" aria-label="سلة التسوق">
+    <div class="drawer-header">
+      <h3>سلة التسوق</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="إغلاق السلة">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItems">
+      <p class="empty-msg">السلة فاضية حالياً — اختاري حاجة تدلعي بيها نفسك ✨</p>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="checkout-fields">
+        <input type="text" id="customerName" placeholder="اسمك (اختياري)" class="field-input" />
+        <input type="text" id="customerNote" placeholder="مقاس أو درجة أو ملاحظة (اختياري)" class="field-input" />
+      </div>
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <strong id="cartTotal">0 ج.م</strong>
+      </div>
+      <button class="btn btn-primary full-width" id="checkoutBtn">
+        إتمام الطلب على واتساب 💬
+      </button>
+    </div>
+  </aside>
+
+  <!-- نافذة إدخال باسورد الإدارة -->
+  <div class="modal-backdrop hidden" id="loginModal">
+    <div class="modal-box small-modal">
+      <div class="drawer-header">
+        <h3>دخول الإدارة</h3>
+        <button class="close-btn" id="closeLoginModal">✕</button>
+      </div>
+      <p class="modal-hint">أدخلي كلمة المرور لفتح لوحة إضافة المنتجات والإعدادات:</p>
+      <form id="loginForm" class="modal-form">
+        <input type="password" id="adminPasswordInput" class="field-input" placeholder="كلمة المرور" required />
+        <p class="error-text hidden" id="loginError">كلمة المرور غير صحيحة.</p>
+        <button type="submit" class="btn btn-primary full-width">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- لوحة الإدارة والإعدادات الكاملة -->
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal-box large-modal">
+      <div class="drawer-header">
+        <h3>لوحة إدارة ℳ & 𝒮</h3>
+        <div class="header-actions-group">
+          <button class="btn btn-outline small-btn" id="lockAdminBtn">قفل 🔒</button>
+          <button class="close-btn" id="closeAdminModal">✕</button>
+        </div>
+      </div>
+
+      <!-- تبويبات الإدارة والإعدادات -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="productsTab">إضافة وتعديل المنتجات</button>
+        <button class="tab-btn" data-tab="settingsTab">الإعدادات والواتساب</button>
+      </div>
+
+      <!-- تبويب المنتجات -->
+      <div class="tab-content active" id="productsTab">
+        <form id="addProductForm" class="admin-product-form">
+          <h4>إضافة منتج جديد</h4>
+          <div class="form-row-2">
+            <input type="text" id="newProdName" class="field-input" placeholder="اسم المنتج" required />
+            <select id="newProdCategory" class="field-input">
+              <option value="makeup">ميكب</option>
+              <option value="skincare">سكين كير</option>
+              <option value="accessories">إكسسوارات</option>
+              <option value="bags">شنط</option>
+              <option value="slippers">سليبرز</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <input type="number" id="newProdPrice" class="field-input" placeholder="السعر (مثال: 250)" min="1" required />
+            <input type="text" id="newProdEmoji" class="field-input" placeholder="إيموجي أو مسار/رابط صورة (اختياري)" />
+          </div>
+          <div class="upload-row">
+            <label for="newProdFile" class="field-label">أو اختاري صورة للمنتج من جهازك:</label>
+            <input type="file" id="newProdFile" accept="image/*" class="file-input" />
+            <div class="image-preview hidden" id="imagePreviewBox">
+              <img id="imagePreviewImg" alt="معاينة الصورة" />
+              <button type="button" class="delete-btn" id="clearImageBtn">إزالة الصورة</button>
+            </div>
+          </div>
+          <input type="text" id="newProdDesc" class="field-input" placeholder="وصف مختصر للمنتج" required />
+          <button type="submit" class="btn btn-primary">+ إضافة المنتج للمتجر</button>
+        </form>
+
+        <div class="admin-list-section">
+          <h4>المنتجات الحالية (تعديل السعر أو الحذف)</h4>
+          <div id="adminProductsList" class="admin-products-list"></div>
+        </div>
+      </div>
+
+      <!-- تبويب الإعدادات (جوه لوحة الإدارة) -->
+      <div class="tab-content" id="settingsTab">
+        <form id="settingsForm" class="admin-product-form">
+          <h4>إعدادات المتجر والتواصل</h4>
+          <label class="field-label">اسم المتجر المزخرف</label>
+          <input type="text" id="settingStoreName" class="field-input" required />
+
+          <label class="field-label">رقم الواتساب لاستقبال الأوردرات (بالكود الدولي بدون +)</label>
+          <input type="text" id="settingWhatsapp" class="field-input" placeholder="201127608308" required />
+
+          <label class="field-label">كلمة مرور لوحة الإدارة</label>
+          <input type="text" id="settingPassword" class="field-input" required />
+
+          <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+        </form>
+
+        <div class="backup-box">
+          <h4>استعادة المنتجات الافتراضية</h4>
+          <p>لو حابة ترجعي لقائمة المنتجات الأساسية في أي وقت:</p>
+          <button type="button" class="btn btn-outline small-btn" id="resetProductsBtn">استعادة المنتجات الأصلية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار Toast -->
+  <div class="toast" id="toast">تم التحديث بنجاح 🌸</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
